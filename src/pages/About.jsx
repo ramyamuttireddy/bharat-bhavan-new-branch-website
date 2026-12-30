@@ -1,15 +1,14 @@
-
 import AboutHero from "../components/About/AboutHero";
 import AboutStory from "../components/About/AboutStory";
 import AboutHighlights from "../components/About/AboutHighlights";
-import Footer from "../components/Footer";
+import Reveal from "../components/Animations/Reveal";
 
 export default function About() {
   return (
-    <main>
+    <main className="w-full overflow-hidden">
       <AboutHero />
-      <AboutStory />
-      <AboutHighlights />
+      <Reveal><AboutStory /></Reveal>
+      <Reveal direction="right"><AboutHighlights /></Reveal>
     </main>
   );
 }

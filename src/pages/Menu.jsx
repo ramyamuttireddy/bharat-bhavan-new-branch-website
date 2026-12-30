@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import Reveal from "../components/Animations/Reveal";
 
 import MenuHero from "../components/Menu/MenuHero";
 import MenuCategoryTabs from "../components/Menu/MenuCategoryTabs";
@@ -150,11 +151,10 @@ export default function Menu() {
           {filteredCards.length > 0 ? (
             <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
 
-              {filteredCards.map((item) => (
-                <MenuCategoryCard
-                  key={item.id || item.title}
-                  item={item}
-                />
+              {filteredCards.map((item, index) => (
+                <Reveal key={item.id || item.title} delay={Math.min(index * 0.06, 0.24)}>
+                  <MenuCategoryCard item={item} />
+                </Reveal>
               ))}
 
             </div>

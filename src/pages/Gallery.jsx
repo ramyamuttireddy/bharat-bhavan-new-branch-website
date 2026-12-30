@@ -1,5 +1,7 @@
 
 import { useState } from "react";
+import { motion } from "framer-motion";
+import Reveal from "../components/Animations/Reveal";
 import GalleryHero from "../components/Gallery/GalleryHero";
 
 const galleryItems = [
@@ -188,8 +190,12 @@ export default function Gallery() {
               className="columns-1 gap-4 sm:columns-2 sm:gap-5 lg:columns-3"
             >
               {filteredItems.map((item) => (
-                <div
+                <motion.div
                   key={item.title}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  transition={{ duration: 0.45, ease: "easeOut" }}
                   className="group relative mb-4 break-inside-avoid overflow-hidden rounded-xl border border-[#A13D12]/10 bg-[#FFF9ED] shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-xl sm:mb-5"
                 >
                   <div
@@ -230,7 +236,7 @@ export default function Gallery() {
                     </span>
 
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
           ) : (

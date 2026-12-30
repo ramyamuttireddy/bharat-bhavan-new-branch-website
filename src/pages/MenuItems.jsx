@@ -1,5 +1,6 @@
 
 import menuData from "../data/menuData";
+import Reveal from "../components/Animations/Reveal";
 
 export default function MenuItems() {
   return (
@@ -25,8 +26,8 @@ export default function MenuItems() {
       <div className="mx-auto max-w-[1200px] space-y-20 px-6 py-16">
 
         {menuData.map((category) => (
+          <Reveal key={category.title}>
           <section
-            key={category.title}
             id={category.link.split("#")[1]}
             className="scroll-mt-28"
           >
@@ -81,6 +82,7 @@ export default function MenuItems() {
             </div>
 
           </section>
+          </Reveal>
         ))}
 
       </div>
