@@ -9,7 +9,7 @@ export default function MenuItems() {
       <section className="bg-[#062B18] px-6 py-20 text-center">
 
         <p className="text-xs font-bold uppercase tracking-[0.4em] text-[#E7B94F]">
-          Bharat Bhavan Specialities
+          Swach Ahaar Specialities
         </p>
 
         <h1 className="mt-4 font-hero text-5xl font-bold text-[#FFF3DC] md:text-6xl">
@@ -47,7 +47,7 @@ export default function MenuItems() {
               <div>
 
                 <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#A13D12]">
-                  Bharat Bhavan
+                  Swach Ahaar
                 </p>
 
                 <h2 className="mt-3 font-hero text-4xl font-bold text-[#062B18]">
