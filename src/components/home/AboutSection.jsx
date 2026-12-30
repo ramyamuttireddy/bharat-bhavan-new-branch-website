@@ -119,7 +119,7 @@ export default function AboutSection() {
 
           <div className="absolute bottom-5 left-5 rounded-lg bg-[#062B18] px-5 py-3 text-[#FFF3DC]">
             <p className="font-hero text-xl font-semibold">
-              Bharat Bhavan
+              Swach Ahaar
             </p>
 
             <p className="font-nav text-[10px] tracking-widest text-[#E7B94F]">
