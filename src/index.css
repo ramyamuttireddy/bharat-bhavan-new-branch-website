@@ -1,15 +1,201 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap');
 
 @import "tailwindcss";
 
-body {
+/* =====================================
+   GLOBAL DESIGN SETTINGS
+===================================== */
+
+:root {
   font-family: "DM Sans", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  font-optical-sizing: auto;
+
+  --green: #062B18;
+  --orange: #C65319;
+  --brick: #A13D12;
+  --gold: #E7B94F;
+  --cream: #FFF3DC;
+
+  --page-max-width: 1400px;
 }
 
+/* =====================================
+   BOX SIZING RESET
+===================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* =====================================
+   HTML & BODY
+===================================== */
+
+html {
+  width: 100%;
+  min-width: 320px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+
+  background: #F8F0DF;
+  color: #062B18;
+
+  overflow-x: hidden;
+}
+
+/* =====================================
+   TYPOGRAPHY
+===================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
 .font-hero {
   font-family: "Playfair Display", serif;
+  font-optical-sizing: auto;
 }
 
+.font-nav,
 .font-sans {
   font-family: "DM Sans", sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+/* =====================================
+   IMAGES & MEDIA
+===================================== */
+
+img,
+picture,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+img {
+  display: block;
+}
+
+iframe {
+  max-width: 100%;
+}
+
+/* =====================================
+   LINKS & BUTTONS
+===================================== */
+
+
+
+/* =====================================
+   CONSISTENT CONTAINERS
+===================================== */
+
+.container,
+.site-container {
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+/* =====================================
+   RESPONSIVE BREAKPOINTS
+===================================== */
+
+@media (min-width: 640px) {
+  .container,
+  .site-container {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container,
+  .site-container {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .container,
+  .site-container {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+}
+
+/* =====================================
+   PREVENT HORIZONTAL OVERFLOW
+===================================== */
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+/* =====================================
+   MOBILE RESPONSIVENESS
+===================================== */
+
+@media (max-width: 639px) {
+  body {
+    font-size: 14px;
+  }
+
+  .container,
+  .site-container {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
