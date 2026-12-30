@@ -431,7 +431,7 @@ export default function Header() {
             to="/contact"
             className="swach-reserve swach-desktop-reserve"
           >
-            Reserve a Table
+            Catering
           </Link>
 
           {/* MOBILE MENU BUTTON */}
@@ -475,7 +475,7 @@ export default function Header() {
             tabIndex={menuOpen ? 0 : -1}
             className="swach-mobile-reserve"
           >
-            Reserve a Table
+            Catering
           </Link>
         </nav>
 
