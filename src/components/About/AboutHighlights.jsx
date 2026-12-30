@@ -50,7 +50,7 @@ export default function AboutHighlights() {
         <div className="mb-14 text-center">
 
           <p className="mb-4 text-xs font-bold uppercase tracking-[0.4em] text-[#A13D12]">
-            The Bharat Bhavan Experience
+            The Swach Ahaar Experience
           </p>
 
           <h2 className="font-hero text-4xl font-bold text-[#062B18] md:text-5xl">

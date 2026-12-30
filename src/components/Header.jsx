@@ -33,7 +33,7 @@ export default function Header() {
 
           <div>
             <h1 className="font-hero text-[25px] font-bold leading-none tracking-tight text-[#FFF3DC]">
-              BB NEW
+              Swach Ahaar
             </h1>
 
             <p className="mt-1.5 whitespace-nowrap font-nav text-[7px] font-semibold tracking-[1.5px] text-[#D9C9A7]">

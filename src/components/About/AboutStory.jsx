@@ -28,7 +28,7 @@ export default function AboutStory() {
         {/* STORY CONTENT */}
         <div className="pt-5 lg:pt-0">
           <p className="mb-4 text-xs font-bold uppercase tracking-[0.35em] text-[#A13D12]">
-            About Bharat Bhavan
+            About Swach Ahaar
           </p>
 
           <h2 className="font-hero text-4xl font-bold leading-tight text-[#062B18] md:text-5xl">
@@ -41,7 +41,7 @@ export default function AboutStory() {
           <div className="my-7 h-[2px] w-20 bg-[#E7B94F]" />
 
           <p className="text-base leading-8 text-[#4D5148]">
-            Bharat Bhavan is a celebration of India's rich
+            Swach Ahaar is a celebration of India's rich
             culinary heritage. We bring together traditional
             recipes, authentic spices and the wonderful flavours
             of Indian cuisine.

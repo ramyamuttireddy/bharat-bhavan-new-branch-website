@@ -13,7 +13,7 @@ export default function AboutHero() {
       <div className="relative z-10 mx-auto w-full max-w-[1450px] px-6 md:px-12 lg:px-16">
 
         <p className="mb-5 text-xs font-bold uppercase tracking-[0.4em] text-[#E7B94F]">
-          Discover Bharat Bhavan
+          Discover Swach Ahaar
         </p>
 
         <h1 className="max-w-2xl font-hero text-5xl font-bold leading-tight text-[#FFF3DC] md:text-7xl">

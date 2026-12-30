@@ -110,7 +110,7 @@ export default function Gallery() {
           {/* Heading */}
           <div className="mb-12 text-center">
             <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.4em] text-[#A13D12]">
-              A Taste of Bharat Bhavan
+              A Taste of Swach Ahaar
             </p>
 
             <h2 className="font-hero text-4xl font-bold text-[#062B18] md:text-6xl">
@@ -192,7 +192,7 @@ export default function Gallery() {
           {/* Bottom Section */}
           <div className="mt-20 border-y border-[#A13D12]/15 py-12 text-center">
             <p className="text-[11px] font-bold uppercase tracking-[0.4em] text-[#A13D12]">
-              The Bharat Bhavan Experience
+              The Swach Ahaar Experience
             </p>
 
             <h2 className="mt-4 font-hero text-3xl font-bold text-[#062B18] md:text-5xl">

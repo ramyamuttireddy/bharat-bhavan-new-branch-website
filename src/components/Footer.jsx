@@ -37,7 +37,7 @@ export default function Footer() {
               href="/"
               className="inline-block font-hero text-3xl font-bold text-[#E7B94F] transition hover:text-[#F8F0DF]"
             >
-              Bharat Bhavan
+              Swach Ahaar
             </a>
 
             <p className="mt-5 max-w-xs text-sm leading-7 text-[#F8F0DF]/90">
@@ -164,7 +164,7 @@ export default function Footer() {
                   href="mailto:info@bharatbhavan.com"
                   className="break-all text-sm text-[#F8F0DF]/90 transition hover:text-[#E7B94F]"
                 >
-                  info@bharatbhavan.com
+                  info@swachahaar.com
                 </a>
               </div>
 
@@ -186,7 +186,7 @@ export default function Footer() {
           <div className="flex flex-col items-center justify-between gap-4 text-center sm:flex-row">
 
             <p className="text-xs text-[#F8F0DF]/80">
-              © {new Date().getFullYear()} Bharat Bhavan.
+              © {new Date().getFullYear()} Swach Ahaar.
               All Rights Reserved.
             </p>
 
