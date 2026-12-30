@@ -148,7 +148,7 @@ export default function AboutSection() {
           <div className="my-6 h-[2px] w-16 bg-[#C65319]" />
 
           <p className="max-w-[520px] font-nav text-[15px] leading-8 text-[#625747]">
-            Welcome to Bharat Bhavan, where authentic Indian flavours
+            Welcome to Swach Ahaar, where authentic Indian flavours
             meet traditional cooking. We bring you a delicious selection
             of non-vegetarian dishes prepared with aromatic spices,
             quality ingredients and passion.

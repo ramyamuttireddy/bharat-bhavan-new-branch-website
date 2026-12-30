@@ -124,7 +124,7 @@ export default function Gallery() {
 
             <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-[#062B18]/70">
               From our signature flavours to the warmth of our
-              dining spaces, explore the Bharat Bhavan experience.
+              dining spaces, explore the Swach Ahaar experience.
             </p>
           </div>
 

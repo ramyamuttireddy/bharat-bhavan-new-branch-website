@@ -26,7 +26,7 @@ export default function CateringSection() {
             <span className="h-px w-9 bg-[#E7B94F]" />
 
             <p className="font-nav text-[10px] font-bold uppercase tracking-[3px] text-[#E7B94F] sm:text-xs">
-              Bharat Bhavan Catering
+              Swach Ahaar Catering
             </p>
 
             <span className="h-px w-9 bg-[#E7B94F] lg:hidden" />
@@ -43,7 +43,7 @@ export default function CateringSection() {
           <p className="mx-auto mt-6 max-w-xl font-nav text-sm leading-7 text-[#FFF3DC]/90 sm:text-base lg:mx-0">
             From family gatherings to grand celebrations, make
             every moment memorable with authentic Indian flavours
-            and exceptional catering from Bharat Bhavan.
+            and exceptional catering from Swach Ahaar.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4 lg:justify-start">

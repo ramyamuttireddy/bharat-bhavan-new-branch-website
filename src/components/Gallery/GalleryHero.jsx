@@ -23,7 +23,7 @@ export default function GalleryHero() {
 
         <p className="mt-5 max-w-xl text-base leading-8 text-white/90 md:text-xl">
           Take a glimpse into our food, ambience and the
-          Bharat Bhavan experience.
+          Swach Ahaar experience.
         </p>
 
         <div className="mt-7 h-[2px] w-20 bg-[#E7B94F]" />
