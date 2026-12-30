@@ -15,28 +15,28 @@ export default function MenuCategoryTabs({
   setActiveCategory,
 }) {
   return (
-    <section className="bg-[#F8F0DF] px-5 pb-5 pt-8 md:px-10">
+    <section className="w-full bg-[#F8F0DF] px-3 py-6 sm:px-6 sm:py-7 lg:py-8">
+      <div className="mx-auto max-w-6xl">
+        <div className="flex items-center gap-2 overflow-x-auto rounded-full border border-[#E8DCC3] bg-[#FFF9EB] p-2 shadow-md sm:justify-between sm:gap-3">
+          {categories.map((category) => {
+            const isActive = activeCategory === category;
 
-      <div className="mx-auto max-w-[1300px]">
-
-        <div className="flex gap-2 overflow-x-auto rounded-full border border-[#D8BE91]/50 bg-[#FFF8E9] p-3 shadow-md md:justify-between md:gap-3">
-
-          {categories.map((category) => (
-            <button
-              key={category}
-              onClick={() => setActiveCategory(category)}
-              className={`shrink-0 rounded-full px-5 py-3 text-sm font-semibold transition-all duration-300 md:px-7 ${
-                activeCategory === category
-                  ? "bg-[#A13D12] text-white shadow-md"
-                  : "text-[#062B18] hover:bg-[#EEDFC4] hover:text-[#A13D12]"
-              }`}
-            >
-              {category}
-            </button>
-          ))}
-
+            return (
+              <button
+                key={category}
+                type="button"
+                onClick={() => setActiveCategory(category)}
+                className={`shrink-0 rounded-full px-5 py-3 text-xs font-medium transition-all duration-300 sm:px-6 sm:text-sm lg:px-7 ${
+                  isActive
+                    ? "bg-[#A13D12] text-[#FFF8E9] shadow-md"
+                    : "bg-transparent text-[#062B18] hover:bg-[#EEDFC4] hover:text-[#A13D12]"
+                }`}
+              >
+                {category}
+              </button>
+            );
+          })}
         </div>
-
       </div>
     </section>
   );

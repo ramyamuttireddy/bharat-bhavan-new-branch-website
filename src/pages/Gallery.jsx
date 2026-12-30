@@ -77,11 +77,27 @@ const galleryItems = [
   },
 ];
 
-const categories = ["All", "Food", "Ambience", "Events", "Specials"];
+const categories = [
+  "All",
+  "Food",
+  "Ambience",
+  "Events",
+  "Specials",
+];
+
+// Only heading changes when category is selected
+const categoryTitles = {
+  All: "Moments Worth Remembering",
+  Food: "Our Food Stories",
+  Ambience: "Our Dining Experience",
+  Events: "Special Moments",
+  Specials: "Our Special Creations",
+};
 
 export default function Gallery() {
   const [activeCategory, setActiveCategory] = useState("All");
 
+  // Filter gallery images
   const filteredItems =
     activeCategory === "All"
       ? galleryItems
@@ -89,13 +105,19 @@ export default function Gallery() {
           (item) => item.category === activeCategory
         );
 
+  // Dynamic heading
+  const currentTitle =
+    categoryTitles[activeCategory] || categoryTitles.All;
+
   return (
     <main className="min-h-screen bg-[#F8F0DF]">
 
+      {/* GALLERY HERO */}
       <GalleryHero />
 
+      {/* GALLERY SECTION */}
       <section
-        className="relative overflow-hidden bg-[#F8F0DF] px-5 py-20 md:px-10 lg:py-24"
+        className="relative overflow-hidden bg-[#F8F0DF] px-4 py-14 sm:px-6 sm:py-16 md:px-10 lg:px-12 lg:py-24"
         style={{
           backgroundImage:
             "url('/assets/Images/Gallery/gallery-bg.png')",
@@ -103,103 +125,145 @@ export default function Gallery() {
           backgroundPosition: "center",
         }}
       >
+        {/* Background Overlay */}
         <div className="pointer-events-none absolute inset-0 bg-[#FFF9ED]/75" />
 
         <div className="relative z-10 mx-auto max-w-[1350px]">
 
-          {/* Heading */}
-          <div className="mb-12 text-center">
-            <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.4em] text-[#A13D12]">
+          {/* SECTION HEADING */}
+          <div className="mb-10 px-2 text-center sm:mb-12 lg:mb-14">
+
+            <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.3em] text-[#A13D12] sm:mb-4 sm:text-[11px] sm:tracking-[0.4em]">
               A Taste of Swach Ahaar
             </p>
 
-            <h2 className="font-hero text-4xl font-bold text-[#062B18] md:text-6xl">
-              Moments Worth
-              <span className="block text-[#A13D12]">
-                Remembering
-              </span>
+            {/* Only this heading changes */}
+            <h2
+              key={activeCategory}
+              className="font-hero text-3xl font-bold leading-tight text-[#062B18] sm:text-4xl md:text-5xl lg:text-6xl"
+            >
+              {currentTitle}
             </h2>
 
-            <div className="mx-auto mt-6 h-[2px] w-20 bg-[#E7B94F]" />
+            <div className="mx-auto mt-5 h-[2px] w-16 bg-[#E7B94F] sm:mt-6 sm:w-20" />
 
-            <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-[#062B18]/70">
+            <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#062B18]/70 sm:mt-6 sm:text-base">
               From our signature flavours to the warmth of our
               dining spaces, explore the Swach Ahaar experience.
             </p>
+
           </div>
 
-          {/* Category Filters */}
-          <div className="mb-14 flex flex-wrap items-center justify-center gap-3">
-            {categories.map((category) => (
-              <button
-                key={category}
-                type="button"
-                onClick={() => setActiveCategory(category)}
-                className={`min-w-[90px] rounded-full border px-6 py-3 text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
-                  activeCategory === category
-                    ? "border-[#A13D12] bg-[#A13D12] text-white shadow-lg"
-                    : "border-[#A13D12]/20 bg-[#FFF9ED] text-[#062B18] hover:border-[#A13D12] hover:bg-[#E7B94F]"
-                }`}
-              >
-                {category}
-              </button>
-            ))}
+          {/* CATEGORY FILTERS */}
+          <div className="mb-10 sm:mb-12 lg:mb-14">
+            <div className="flex items-center justify-start gap-2 overflow-x-auto px-1 py-2 sm:flex-wrap sm:justify-center sm:gap-3">
+
+              {categories.map((category) => {
+                const isActive = activeCategory === category;
+
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    onClick={() => setActiveCategory(category)}
+                    aria-pressed={isActive}
+                    className={`shrink-0 rounded-full border px-5 py-2.5 text-[10px] font-bold uppercase tracking-wider transition-all duration-300 sm:min-w-[100px] sm:px-6 sm:py-3 sm:text-xs ${
+                      isActive
+                        ? "border-[#A13D12] bg-[#A13D12] text-white shadow-lg"
+                        : "border-[#A13D12]/20 bg-[#FFF9ED] text-[#062B18] hover:border-[#A13D12] hover:bg-[#E7B94F] hover:text-[#062B18]"
+                    }`}
+                  >
+                    {category}
+                  </button>
+                );
+              })}
+
+            </div>
           </div>
 
-          {/* Masonry Style Gallery */}
-          <div className="columns-1 gap-5 sm:columns-2 lg:columns-3">
-            {filteredItems.map((item, index) => (
-              <div
-                key={item.title}
-                className="group relative mb-5 break-inside-avoid overflow-hidden rounded-xl border border-[#A13D12]/10 bg-[#FFF9ED] shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-xl"
-              >
+          {/* GALLERY GRID */}
+          {filteredItems.length > 0 ? (
+            <div
+              key={activeCategory}
+              className="columns-1 gap-4 sm:columns-2 sm:gap-5 lg:columns-3"
+            >
+              {filteredItems.map((item) => (
                 <div
-                  className={`relative overflow-hidden ${
-                    item.size === "large"
-                      ? "h-[360px] sm:h-[400px]"
-                      : "h-[260px] sm:h-[290px]"
-                  }`}
+                  key={item.title}
+                  className="group relative mb-4 break-inside-avoid overflow-hidden rounded-xl border border-[#A13D12]/10 bg-[#FFF9ED] shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-xl sm:mb-5"
                 >
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
+                  <div
+                    className={`relative overflow-hidden ${
+                      item.size === "large"
+                        ? "h-[300px] sm:h-[350px] lg:h-[400px]"
+                        : "h-[240px] sm:h-[270px] lg:h-[290px]"
+                    }`}
+                  >
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#062B18]/90 via-transparent to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-100" />
+                    {/* Image Overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#062B18]/90 via-transparent to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-100" />
 
-                  <div className="absolute bottom-0 left-0 w-full p-5">
-                    <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.25em] text-[#E7B94F]">
-                      {item.category}
-                    </p>
+                    {/* Image Content */}
+                    <div className="absolute bottom-0 left-0 w-full p-4 sm:p-5">
 
-                    <h3 className="font-hero text-xl font-bold text-white md:text-2xl">
-                      {item.title}
-                    </h3>
+                      <p className="mb-2 text-[9px] font-bold uppercase tracking-[0.2em] text-[#E7B94F] sm:text-[10px] sm:tracking-[0.25em]">
+                        {item.category}
+                      </p>
 
-                    <div className="mt-3 h-[2px] w-10 bg-[#E7B94F] transition-all duration-500 group-hover:w-20" />
+                      <h3 className="font-hero text-lg font-bold text-white sm:text-xl md:text-2xl">
+                        {item.title}
+                      </h3>
+
+                      <div className="mt-3 h-[2px] w-10 bg-[#E7B94F] transition-all duration-500 group-hover:w-20" />
+
+                    </div>
+
+                    {/* Arrow */}
+                    <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full border border-white/50 bg-[#062B18]/50 text-sm text-white backdrop-blur-sm sm:right-4 sm:top-4 sm:h-9 sm:w-9">
+                      ↗
+                    </span>
+
                   </div>
-
-                  <span className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/50 bg-[#062B18]/50 text-sm text-white backdrop-blur-sm">
-                    ↗
-                  </span>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          ) : (
+            <div className="py-14 text-center sm:py-16">
 
-          {/* Bottom Section */}
-          <div className="mt-20 border-y border-[#A13D12]/15 py-12 text-center">
-            <p className="text-[11px] font-bold uppercase tracking-[0.4em] text-[#A13D12]">
+              <p className="font-hero text-xl font-bold text-[#062B18] sm:text-2xl">
+                No gallery images found.
+              </p>
+
+              <button
+                type="button"
+                onClick={() => setActiveCategory("All")}
+                className="mt-5 rounded-full bg-[#A13D12] px-6 py-3 text-xs font-bold text-white transition hover:bg-[#70270D]"
+              >
+                View All Images
+              </button>
+
+            </div>
+          )}
+
+          {/* BOTTOM SECTION */}
+          <div className="mt-14 border-y border-[#A13D12]/15 py-10 text-center sm:mt-16 sm:py-12 lg:mt-20">
+
+            <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#A13D12] sm:text-[11px] sm:tracking-[0.4em]">
               The Swach Ahaar Experience
             </p>
 
-            <h2 className="mt-4 font-hero text-3xl font-bold text-[#062B18] md:text-5xl">
+            <h2 className="mt-4 font-hero text-2xl font-bold leading-tight text-[#062B18] sm:text-3xl md:text-4xl lg:text-5xl">
               Good Food. Great Moments.
             </h2>
 
-            <div className="mx-auto mt-6 h-[2px] w-16 bg-[#E7B94F]" />
+            <div className="mx-auto mt-5 h-[2px] w-16 bg-[#E7B94F] sm:mt-6" />
+
           </div>
 
         </div>

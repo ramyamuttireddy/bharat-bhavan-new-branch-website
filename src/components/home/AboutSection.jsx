@@ -1,12 +1,5 @@
-
 import { Link } from "react-router-dom";
-import {
-  ArrowRight,
-  CookingPot,
-  Flame,
-  Soup,
-  Drumstick,
-} from "lucide-react";
+import { ArrowRight, CookingPot, Flame, Soup, Drumstick } from "lucide-react";
 
 const features = [
   {
@@ -37,139 +30,267 @@ const features = [
 
 export default function AboutSection() {
   return (
-    <section className="relative isolate overflow-hidden bg-[#F8F0DF] px-5 py-16 sm:px-10 lg:py-24">
-
+    <section
+      className="relative isolate w-full overflow-hidden bg-[#F8F0DF]
+      px-4 py-10
+      min-[380px]:px-5 min-[380px]:py-12
+      sm:px-8 sm:py-14
+      md:px-10 md:py-16
+      lg:px-12 lg:py-20
+      xl:px-16 xl:py-24"
+    >
       {/* BACKGROUND IMAGE */}
+
       <div
         className="pointer-events-none absolute inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-30"
         style={{
-          backgroundImage:
-            "url('/assets/Images/HomePage/about-bg.png')",
+          backgroundImage: "url('/assets/Images/HomePage/about-bg.png')",
         }}
       />
 
-      {/* LIGHT OVERLAY - KEEP IMAGE VISIBLE */}
-      <div className="pointer-events-none absolute inset-0 z-0 bg-[#F8F0DF]/15" />
+      {/* LIGHT OVERLAY */}
+
+      <div className="pointer-events-none absolute inset-0 z-0 bg-[#F8F0DF]/20" />
 
       {/* FEATURES SECTION */}
-      <div className="relative z-10 mx-auto max-w-[1450px]">
-        <div className="grid grid-cols-2 lg:grid-cols-4">
 
+      <div className="relative z-10 mx-auto w-full max-w-[1350px]">
+        <div className="grid grid-cols-2 lg:grid-cols-4">
           {features.map((item, index) => {
             const Icon = item.icon;
 
             return (
               <div
                 key={item.title}
-                className={`group relative flex flex-col items-center justify-center px-3 py-7 text-center transition-all duration-500 hover:-translate-y-2 sm:px-6 lg:py-5 ${
-                  index < 2
-                    ? "border-b border-[#DCCBAA] lg:border-b-0"
-                    : ""
-                } ${
-                  index % 2 === 0
-                    ? "border-r border-[#DCCBAA]"
-                    : ""
-                } ${
-                  index === 1 || index === 2
-                    ? "lg:border-r lg:border-[#DCCBAA]"
-                    : ""
-                }`}
+                className={`group relative flex min-w-0 flex-col items-center justify-center text-center
+                  px-2 py-6
+                  min-[380px]:px-3 min-[380px]:py-7
+                  sm:px-5 sm:py-8
+                  md:px-6 md:py-9
+                  lg:px-4 lg:py-5
+                  xl:px-6 xl:py-6
+                  2xl:px-8 2xl:py-7
+                  transition-all duration-500 hover:-translate-y-1
+
+                  ${index < 2 ? "border-b border-[#DCCBAA] lg:border-b-0" : ""}
+
+                  ${index % 2 === 0 ? "border-r border-[#DCCBAA]" : ""}
+
+                  ${
+                    index !== 3
+                      ? "lg:border-r lg:border-[#DCCBAA]"
+                      : "lg:border-r-0"
+                  }`}
               >
-                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-[#C65319]/25 bg-[#F1E4CC]/90 transition-all duration-500 group-hover:border-[#C65319] group-hover:bg-[#C65319]">
+                {/* ICON */}
+
+                <div
+                  className="mb-3 flex h-10 w-10 items-center justify-center rounded-full border border-[#C65319]/25 bg-[#F1E4CC]/90 transition-all duration-500 group-hover:border-[#C65319] group-hover:bg-[#C65319]
+                  min-[380px]:h-11 min-[380px]:w-11
+                  sm:mb-4 sm:h-12 sm:w-12
+                  md:h-14 md:w-14
+                  lg:mb-3 lg:h-12 lg:w-12
+                  xl:mb-4 xl:h-14 xl:w-14
+                  2xl:h-16 2xl:w-16"
+                >
                   <Icon
                     size={27}
                     strokeWidth={1.5}
-                    className="text-[#9A3A16] transition-colors duration-500 group-hover:text-white"
+                    className="h-5 w-5 text-[#9A3A16] transition-colors duration-500 group-hover:text-white
+                      sm:h-6 sm:w-6
+                      2xl:h-7 2xl:w-7"
                   />
                 </div>
 
-                <h3 className="font-hero text-[21px] font-semibold leading-tight text-[#173B25] sm:text-[24px]">
+                {/* TITLE */}
+
+                <h3
+                  className="font-hero text-[17px] font-semibold leading-[1.2] text-[#173B25]
+                  min-[380px]:text-[19px]
+                  sm:text-[21px]
+                  md:text-[23px]
+                  lg:text-[21px]
+                  xl:text-[23px]
+                  2xl:text-[25px]"
+                >
                   {item.title}
                   <br />
                   {item.subtitle}
                 </h3>
 
-                <p className="mt-2 font-nav text-[10px] font-medium tracking-wide text-[#806B50] sm:text-[11px]">
+                {/* DESCRIPTION */}
+
+                <p
+                  className="mt-2 max-w-full font-nav text-[9px] font-medium leading-relaxed tracking-wide text-[#806B50]
+                  min-[380px]:text-[10px]
+                  sm:text-[11px]
+                  md:text-[12px]
+                  lg:text-[10px]
+                  xl:text-[11px]
+                  2xl:text-[12px]"
+                >
                   {item.description}
                 </p>
 
-                <span className="mt-4 h-[2px] w-8 bg-[#C65319] transition-all duration-500 group-hover:w-16" />
+                {/* DECORATIVE LINE */}
+
+                <span
+                  className="mt-3 h-[2px] w-6 bg-[#C65319] transition-all duration-500 group-hover:w-12
+                  sm:mt-4 sm:w-8
+                  xl:group-hover:w-16"
+                />
               </div>
             );
           })}
-
         </div>
       </div>
 
       {/* DIVIDER */}
-      <div className="relative z-10 mx-auto mt-12 max-w-[1350px] border-t border-[#DCCBAA] lg:mt-16" />
+
+      <div
+        className="relative z-10 mx-auto mt-9 w-full max-w-[1350px] border-t border-[#DCCBAA]
+        sm:mt-12
+        md:mt-14
+        lg:mt-16
+        xl:mt-20"
+      />
 
       {/* ABOUT CONTENT */}
-      <div className="relative z-10 mx-auto mt-14 grid max-w-[1350px] items-center gap-12 lg:mt-20 lg:grid-cols-2 lg:gap-20">
 
+      <div
+        className="relative z-10 mx-auto mt-10 grid w-full max-w-[1350px] grid-cols-1 items-center gap-10
+        sm:mt-12 sm:gap-12
+        md:mt-14
+        lg:mt-16 lg:grid-cols-2 lg:gap-12
+        xl:mt-20 xl:gap-16
+        2xl:gap-20"
+      >
         {/* FOOD IMAGE */}
-        <div className="relative">
-          <div className="absolute -bottom-5 -left-5 h-full w-full rounded-2xl bg-[#174526]" />
+
+        <div className="relative mx-2 min-w-0 sm:mx-3 lg:mx-0">
+          {/* IMAGE BACKGROUND FRAME */}
+
+          <div
+            className="absolute -bottom-2 -left-2 h-full w-full rounded-xl bg-[#174526]
+            sm:-bottom-3 sm:-left-3 sm:rounded-2xl
+            lg:-bottom-4 lg:-left-4
+            xl:-bottom-5 xl:-left-5"
+          />
+
+          {/* MAIN IMAGE */}
 
           <img
             src="/assets/Images/HomePage/about_food.png"
-            alt="Bharat Bhavan signature Indian non-veg dish"
-            className="relative h-[350px] w-full rounded-2xl object-cover shadow-xl sm:h-[470px]"
+            alt="Swach Ahaar signature Indian non-veg dish"
+            loading="lazy"
+            className="relative h-[230px] w-full rounded-xl object-cover shadow-xl
+              min-[380px]:h-[260px]
+              sm:h-[350px] sm:rounded-2xl
+              md:h-[400px]
+              lg:h-[360px]
+              xl:h-[420px]
+              2xl:h-[470px]"
           />
 
-          <div className="absolute bottom-5 left-5 rounded-lg bg-[#062B18] px-5 py-3 text-[#FFF3DC]">
-            <p className="font-hero text-xl font-semibold">
+          {/* IMAGE LABEL */}
+
+          <div
+            className="absolute bottom-3 left-3 rounded-lg bg-[#062B18] px-3 py-2 text-[#FFF3DC] shadow-lg
+            sm:bottom-5 sm:left-5 sm:px-5 sm:py-3"
+          >
+            <p
+              className="font-hero text-base font-semibold
+              sm:text-xl"
+            >
               Swach Ahaar
             </p>
 
-            <p className="font-nav text-[10px] tracking-widest text-[#E7B94F]">
+            <p
+              className="mt-1 font-nav text-[8px] tracking-[1.5px] text-[#E7B94F]
+              sm:text-[10px] sm:tracking-widest"
+            >
               AUTHENTIC INDIAN FLAVOURS
             </p>
           </div>
         </div>
 
         {/* ABOUT TEXT */}
-        <div className="relative z-10">
-          <p className="mb-4 font-nav text-xs font-bold uppercase tracking-[3px] text-[#A13D12]">
+
+        <div className="relative z-10 min-w-0 pt-2 lg:pt-0">
+          {/* SUB HEADING */}
+
+          <p
+            className="mb-3 font-nav text-[10px] font-bold uppercase tracking-[2px] text-[#A13D12]
+            sm:mb-4 sm:text-xs sm:tracking-[3px]"
+          >
             Discover Our Story
           </p>
 
-          <h2 className="font-hero text-4xl font-semibold leading-tight text-[#17351F] sm:text-5xl lg:text-6xl">
+          {/* MAIN HEADING */}
+
+          <h2
+            className="font-hero text-[32px] font-semibold leading-[1.12] tracking-tight text-[#17351F]
+            min-[380px]:text-[36px]
+            sm:text-[42px]
+            md:text-[48px]
+            lg:text-[43px]
+            xl:text-[50px]
+            2xl:text-[56px]"
+          >
             A True Celebration
             <br />
-            of Indian{" "}
-            <span className="italic text-[#A13D12]">
-              Non-Veg
-            </span>
+            of Indian <span className="italic text-[#A13D12]">Non-Veg</span>
             <br />
             Cuisine
           </h2>
 
-          <div className="my-6 h-[2px] w-16 bg-[#C65319]" />
+          {/* DECORATIVE LINE */}
 
-          <p className="max-w-[520px] font-nav text-[15px] leading-8 text-[#625747]">
-            Welcome to Swach Ahaar, where authentic Indian flavours
-            meet traditional cooking. We bring you a delicious selection
-            of non-vegetarian dishes prepared with aromatic spices,
-            quality ingredients and passion.
+          <div
+            className="my-4 h-[2px] w-12 bg-[#C65319]
+            sm:my-5 sm:w-16
+            lg:my-6"
+          />
+
+          {/* DESCRIPTION 1 */}
+
+          <p
+            className="max-w-[540px] font-nav text-[13px] leading-[1.9] text-[#625747]
+            sm:text-[14px] sm:leading-[2]
+            xl:text-[15px]"
+          >
+            Welcome to Swach Ahaar, where authentic Indian flavours meet
+            traditional cooking. We bring you a delicious selection of
+            non-vegetarian dishes prepared with aromatic spices, quality
+            ingredients and passion.
           </p>
 
-          <p className="mt-4 max-w-[520px] font-nav text-[15px] leading-8 text-[#625747]">
-            From flavourful biryanis to smoky tandoori specials and
-            rich traditional curries, every dish is crafted to make
-            your dining experience memorable.
+          {/* DESCRIPTION 2 */}
+
+          <p
+            className="mt-3 max-w-[540px] font-nav text-[13px] leading-[1.9] text-[#625747]
+            sm:mt-4 sm:text-[14px] sm:leading-[2]
+            xl:text-[15px]"
+          >
+            From flavourful biryanis to smoky tandoori specials and rich
+            traditional curries, every dish is crafted to make your dining
+            experience memorable.
           </p>
+
+          {/* ABOUT BUTTON */}
 
           <Link
             to="/about"
-            className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#A13D12] px-7 py-3.5 font-nav text-sm font-semibold text-white transition-colors duration-300 hover:bg-[#062B18]"
+            className="mt-6 inline-flex min-h-[44px] items-center justify-center gap-3 rounded-full bg-[#A13D12] px-6 py-3 font-nav text-[12px] font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#062B18]
+              sm:mt-7 sm:min-h-[48px] sm:px-7 sm:text-[13px]
+              lg:mt-8
+              xl:px-8 xl:text-sm"
           >
             About Us
             <ArrowRight size={17} />
           </Link>
         </div>
       </div>
-
     </section>
   );
 }

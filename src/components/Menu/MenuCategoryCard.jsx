@@ -3,43 +3,36 @@ import { ArrowRight } from "lucide-react";
 
 export default function MenuCategoryCard({ item }) {
   return (
-    <a
-      href={item.link}
-      className="group overflow-hidden rounded-2xl border border-[#A13D12]/20 bg-[#FFF8E9] shadow-sm transition-all duration-500 hover:-translate-y-2 hover:border-[#A13D12]/50 hover:shadow-xl"
-    >
-
-      {/* Image */}
-      <div className="relative h-[220px] overflow-hidden md:h-[240px]">
-
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E9DDC7] bg-[#FFF9EF] shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+      <div className="relative h-48 overflow-hidden sm:h-52 lg:h-56">
         <img
           src={item.image}
           alt={item.title}
-          loading="lazy"
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
         />
 
-        <div className="absolute inset-0 bg-gradient-to-t from-[#062B18]/30 to-transparent opacity-0 transition duration-500 group-hover:opacity-100" />
-
+        <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
       </div>
 
-      {/* Content */}
-      <div className="flex items-center justify-between gap-3 px-6 py-5">
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <h3 className="mb-2 font-hero text-xl font-bold text-[#062B18] sm:text-2xl">
+          {item.title}
+        </h3>
 
-        <div>
-          <h3 className="font-hero text-2xl font-bold text-[#062B18] transition-colors duration-300 group-hover:text-[#A13D12]">
-            {item.title}
-          </h3>
+        <p className="mb-5 flex-1 text-sm leading-6 text-[#68746A]">
+          {item.description}
+        </p>
 
-          <p className="mt-1 text-xs text-[#062B18]/60">
-            {item.description}
-          </p>
-        </div>
-
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#A13D12] text-white transition-all duration-300 group-hover:translate-x-1 group-hover:bg-[#062B18]">
-          <ArrowRight size={19} />
-        </span>
-
+        {item.link && (
+          <a
+            href={item.link}
+            className="inline-flex w-fit items-center gap-2 text-sm font-semibold text-[#A13D12] transition-all duration-300 hover:gap-3"
+          >
+            Explore More
+            <ArrowRight size={17} />
+          </a>
+        )}
       </div>
-    </a>
+    </article>
   );
 }
